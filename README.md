@@ -32,10 +32,31 @@ Execute Django admin using localhost and create details for 10 entries
 
 ## PROGRAM
 
+models.py
+from django.db import models
+from django.contrib import admin
+class Blinkit(models.Model):
+    user_name=models.CharField(max_length=10)
+    mobile_no=models.IntegerField(primary_key=True)
+    password=models.IntegerField()
+    product_no=models.IntegerField()
+    product_Name=models.CharField(max_length=10)
+    expiry_date=models.DateField()
+    available_quantity=models.IntegerField()
+
+class BlinkitAdmin(admin.ModelAdmin):
+    list_display=["user_name","mobile_no","password","product_no","product_Name","expiry_date","available_quantity"]
+
+admin.py
+from django.contrib import admin
+from .models import Blinkit,BlinkitAdmin
+admin.site.register(Blinkit,BlinkitAdmin)
+
 
 
 ## OUTPUT
 
+<img width="1920" height="1080" alt="Untitled design" src="https://github.com/user-attachments/assets/4e0bfe09-9c0b-48f2-8239-050cea10b452" />
 
 
 ## RESULT
